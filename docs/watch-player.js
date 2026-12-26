@@ -7,7 +7,7 @@ if(!/^[\w-]{11}$/.test(id)||parent===window){box.innerHTML='<p>This page is the 
 function tell(o){o.void=1;parent.postMessage(o,'*')}
 function state(){
  if(!player||!player.getPlayerState)return;var s=player.getPlayerState();
- tell({t:player.getCurrentTime()||0,d:player.getDuration()||0,paused:s!==1&&s!==3,ended:s===0});
+ tell({t:player.getCurrentTime()||0,d:player.getDuration()||0,paused:s!==1&&s!==3,busy:s===-1||s===3,ended:s===0});
 }
 window.onYouTubeIframeAPIReady=function(){
  player=new YT.Player(box,{host:'https://www.youtube-nocookie.com',videoId:id,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
